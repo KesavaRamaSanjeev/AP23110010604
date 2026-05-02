@@ -18,3 +18,25 @@ export type {
 } from "./types.js";
 export { EvaluationLogger } from "./logger.js";
 
+import { EvaluationLogger } from "./logger.js";
+import { LogApiSuccess, LogLevel, LogPackage, LogStack } from "./types.js";
+
+let defaultLogger: EvaluationLogger | null = null;
+
+export function configureDefaultLogger(logger: EvaluationLogger): void {
+  defaultLogger = logger;
+}
+
+// Matches the PDF wording directly while still reusing the logger class.
+export async function Log(
+  stack: LogStack,
+  level: LogLevel,
+  logPackage: LogPackage,
+  message: string,
+): Promise<LogApiSuccess> {
+  if (!defaultLogger) {
+    throw new Error("Default logger is not configured.");
+  }
+
+  return defaultLogger.log(stack, level, logPackage, message);
+}

@@ -1,4 +1,5 @@
 import { Depot, VehicleTask } from "../types.js";
+import { Log } from "logging_middleware";
 
 export class EvaluationClient {
   constructor(
@@ -7,12 +8,16 @@ export class EvaluationClient {
   ) {}
 
   async fetchDepots(): Promise<Depot[]> {
+    await Log("backend", "debug", "service", "fetch depots started");
     const payload = await this.getJson<{ depots: Depot[] }>("/depots");
+    await Log("backend", "info", "service", `got ${payload.depots.length} depots`);
     return payload.depots;
   }
 
   async fetchVehicleTasks(): Promise<VehicleTask[]> {
+    await Log("backend", "debug", "service", "fetch vehicles started");
     const payload = await this.getJson<{ vehicles: VehicleTask[] }>("/vehicles");
+    await Log("backend", "info", "service", `got ${payload.vehicles.length} vehicles`);
     return payload.vehicles;
   }
 
@@ -32,4 +37,3 @@ export class EvaluationClient {
     return JSON.parse(responseText) as T;
   }
 }
-

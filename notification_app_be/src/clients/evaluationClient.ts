@@ -1,4 +1,5 @@
 import { EvaluationNotification } from "../types.js";
+import { Log } from "logging_middleware";
 
 export class EvaluationClient {
   constructor(
@@ -7,6 +8,7 @@ export class EvaluationClient {
   ) {}
 
   async fetchNotifications(): Promise<EvaluationNotification[]> {
+    await Log("backend", "debug", "service", "fetch notifications started");
     const response = await fetch(`${this.baseUrl}/notifications`, {
       headers: {
         Authorization: `Bearer ${this.accessToken}`,
@@ -20,7 +22,7 @@ export class EvaluationClient {
     }
 
     const payload = JSON.parse(responseText) as { notifications: EvaluationNotification[] };
+    await Log("backend", "info", "service", `got ${payload.notifications.length} notifications`);
     return payload.notifications;
   }
 }
-

@@ -1,6 +1,6 @@
 import "dotenv/config";
 import express, { NextFunction, Request, Response } from "express";
-import { EvaluationLogger } from "logging_middleware";
+import { configureDefaultLogger, EvaluationLogger } from "logging_middleware";
 import { EvaluationClient } from "./clients/evaluationClient.js";
 import { getConfig } from "./config.js";
 import { SchedulerService } from "./services/schedulerService.js";
@@ -14,6 +14,7 @@ const logger = new EvaluationLogger({
     console.error("Failed to push remote log", error, payload);
   },
 });
+configureDefaultLogger(logger);
 
 const evaluationClient = new EvaluationClient(config.apiBaseUrl, config.accessToken);
 const schedulerService = new SchedulerService();

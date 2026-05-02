@@ -1,6 +1,6 @@
 import "dotenv/config";
 import express, { NextFunction, Request, Response } from "express";
-import { EvaluationLogger } from "logging_middleware";
+import { configureDefaultLogger, EvaluationLogger } from "logging_middleware";
 import { EvaluationClient } from "./clients/evaluationClient.js";
 import { getConfig } from "./config.js";
 import { PriorityService } from "./services/priorityService.js";
@@ -14,6 +14,7 @@ const logger = new EvaluationLogger({
     console.error("Remote log failed", error, payload);
   },
 });
+configureDefaultLogger(logger);
 
 const evaluationClient = new EvaluationClient(config.apiBaseUrl, config.accessToken);
 const priorityService = new PriorityService();
@@ -68,4 +69,3 @@ app.listen(config.port, async () => {
 
   console.log(`Notification backend listening on port ${config.port}`);
 });
-
